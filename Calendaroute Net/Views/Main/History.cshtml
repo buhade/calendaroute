@@ -1,0 +1,125 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/%40ttskch/select2-bootstrap4-theme@1.6.4/dist/select2-bootstrap4.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+@{
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var history = Session["UserHistory"] as List<Calendaroute_Net.Models.HistoryItem> ?? new List<Calendaroute_Net.Models.HistoryItem>();
+
+}
+
+
+<style>
+    .history-container {
+        margin-top: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 30% 6%;
+        margin: 30px;
+    }
+
+    .history-title {
+        display: flex;
+        position: relative;
+        top:80px;
+        left:80px;
+    }
+
+    .history-title-roundtrip {
+        display: flex;
+        position: relative;
+        top:100px;
+        right:400px;
+    }
+
+    .history-title-visacheck {
+        display: flex;
+        position: relative;
+        top:67px;
+        left:80px;
+
+    }
+
+    .history-title-oneway {
+        display: flex;
+        position: relative;
+        top:32px;
+        left:550px;
+
+    }
+
+    .history-value-oneway {
+        display: flex;
+        position: relative;
+        justify-content: center;
+        left: 35%;
+        
+    }
+
+    .history-value-roundtrip {
+        display: flex;
+        position: relative;
+        top: 17%;
+        right: 21%;
+    }
+
+    .history-value-visacheck {
+        display: flex;
+        position: relative;
+        justify-content: center;
+        top:5px;
+        left: 4%;
+        margin-top: 0%;
+    }
+
+
+    .secenek:hover {
+        background-color: #000000;
+        color: white;
+        transform: scale(1.1);
+    }
+</style>
+
+<header style="position:fixed; z-index:1002;" class="header-yazi">
+    <p class="header-title" style="margin-top: 15px; font-size: 25px;"><strong>History</strong></p>
+</header>
+
+
+<h4 class="history-title">Your History</h4>
+
+<h5 class="history-title-roundtrip">RoundTrip</h5>
+<h5 class="history-title-visacheck">VisaCheck</h5>
+<h5 class="history-title-oneway"> OneWay</h5>
+
+<hr />
+
+
+@if (history != null && history.Count > 0)
+{
+    foreach (var item in history)
+    {
+
+        if (item.Type == "RoundTrip")
+        {
+            <p class="history-value-roundtrip">
+                @item.Departure to @item.Arrival on @item.DepartureDate - Return: @item.ReturnDate</p> <p class="history-value-roundtrip"> <br /> Price: $@item.Price
+            </p>
+        }
+        else if (item.Type == "VisaCheck")
+        {
+            <p class="history-value-visacheck"> Passport: @item.Passport to Destination: @item.Destination,</p><br/> <p class="history-value-visacheck"><span style="color:red"> Result</span>: <span style="color:blue">@item.Result</span></p>
+        }
+        else if (item.Type == "OneWay")
+        {
+            <p class="history-value-oneway"> One Way - @item.Departure to @item.Arrival on Departure : @item.DepartureDate,</p><br /> <p class="history-value-oneway">Price: @item.Price</p>
+        }
+        else
+        {
+            <p> No.History.Found</p>
+        }
+    }
+
+}

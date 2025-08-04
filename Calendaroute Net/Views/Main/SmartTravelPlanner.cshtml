@@ -1,0 +1,98 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/%40ttskch/select2-bootstrap4-theme@1.6.4/dist/select2-bootstrap4.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+<style>
+    .phrase-card {
+        color: black;
+    }
+
+    .planner-container {
+        padding: 50px;
+        margin-top: 60px;
+        font-family: "Montserrat", sans-serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+    }
+
+    .form-section {
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .day-plan {
+        margin-top: 30px;
+    }
+
+    .phrase-card {
+        background-color: #eef0f5;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+</style>
+
+<div class="planner-container">
+    <h2 class="text-center mb-5"> Travel Planner</h2>
+
+    <div>
+        <h5 class="tarz">Let's get you an hand</h5>
+        <input type="text" id="sehirInput" placeholder="City name" class="city-input" />
+        <button onclick="gosterLink()" class="help-button">Generate</button>
+    </div>
+
+
+    <br />
+
+    <div class="form-section">
+        <div class="related"> <h4>Related Links</h4></div>
+        <div id="linkContainer" style="margin-top:0px;"></div>
+        <div id="linkContainera" style="margin-top: 15px;"></div>
+        <div id="linkContainerb" style="margin-top: 15px;"></div>
+    </div>
+</div>
+
+
+
+
+<script>
+    function gosterLink() {
+        var sehir = document.getElementById("sehirInput").value.trim();
+
+        if (sehir !== "") {
+            // Þehir adýný encode et
+            var sehirEncoded = encodeURIComponent(sehir);
+            var url = "https://www.airbnb.com.tr/s/" + sehirEncoded + "/homes";
+            var urla = "https://www.tripadvisor.com/Search?q=" + sehirEncoded + "&geo=1&ssrc=e&searchNearby=false&searchSessionId=001ca06ac5e62a8c.ssid&offset=0";
+            var urlb = "https://www.tripadvisor.com/Search?q=" + sehirEncoded + "&geo=1&ssrc=A&searchNearby=false&searchSessionId=001ca06ac5e62a8c.ssid&offset=0"
+
+            // Linki ekrana yazdýr
+            var linkContainer = document.getElementById("linkContainer");
+            linkContainer.innerHTML = `<a href="${url}" target="_blank" style="font-size: 18px; color: white;">AirBnB</a>`;
+            var linkContainera = document.getElementById("linkContainera");
+            linkContainera.innerHTML = `<a href="${urla}" target="_blank" style="font-size: 18px; color: white;">TripAdvisor(Restaurants)</a>`;
+            var linkContainerb = document.getElementById("linkContainerb");
+            linkContainerb.innerHTML = `<a href="${urlb}" target="_blank" style="font-size: 18px; color: white;">TripAdvisor(Things To Do)</a>`;
+        } else {
+            alert("Lütfen bir þehir adý giriniz.");
+        }
+    }
+</script>
+
+
+
+
+
+
+
+

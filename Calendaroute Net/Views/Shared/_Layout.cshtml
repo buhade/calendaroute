@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title Calendaroute</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+
+<link id="themeStylesheet" rel="stylesheet" href="~/Css/site.css" />
+    
+
+    <style>
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h4 class="mb-4">✈️ Menu</h4>
+        <a href="@Url.Action("Index", "Main")"><i class="bi bi-house-door"></i> Main Menu</a>
+        <a href="@Url.Action("Oneway", "Main")"><i class="bi bi-arrow-right"></i> One Way</a>
+        <a href="@Url.Action("RoundTrip", "Main")"><i class="bi bi-arrow-left-right"></i> Round Trip</a>
+        <a href="@Url.Action("VisaCheck", "Main")"><i class="bi bi-passport"></i> Visa Check</a>
+        <a href="@Url.Action("SmartTravelPlanner", "Main")"><i class="bi bi-card-heading"> </i>Travel Planner</a>
+        <hr />
+        <a href="@Url.Action("History", "Main")"><i class="bi bi-clipboard2-check"></i> History</a>
+        <a href="@Url.Action("Account", "User")"><i class="bi bi-person-fill"></i> Account</a>
+    </div>
+
+
+
+    <header class="header">
+
+        <div class="sol-logo">
+            Calendaroute
+        </div>
+
+
+
+        <div class="toggle-buton">
+
+            <label class="toggle-switch">
+
+                <input type="checkbox" id="darkToggle">
+                <span class="slider"></span>
+            </label>
+            <div class="toggleside-sun"> <i class="bi bi-sun-fill"></i></div>
+        </div>
+        <div class="toggleside-moon"><i class="bi bi-moon-fill"></i></div>
+
+        @if (Session["UserId"] == null)
+        {
+            <div class="uyesecenekler1">
+
+                <a href="@Url.Action("Login", "User")" class="uyesecenek1">Log in</a>
+            </div>
+            <br />
+
+            <div class="uyesecenekler">
+                <a href="@Url.Action("Signup", "User")" class="uyesecenek">Sign Up</a>
+            </div>
+        }
+        else
+        {
+            <div class="uyesecenekler">
+                <a href="@Url.Action("Logout", "User")" class="uyesecenek">Çıkış</a>
+            </div>
+
+        }
+    </header>
+
+
+
+
+    @RenderBody()
+
+
+
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toggle = document.getElementById("darkToggle");
+        const themeLink = document.getElementById("themeStylesheet");
+
+        // Sayfa yüklenince localStorage'dan tema bilgisini al
+        const currentTheme = localStorage.getItem("theme");
+        if (currentTheme === "dark") {
+            themeLink.href = "/Css/darkSite.css";
+            toggle.checked = true;
+        } else {
+            themeLink.href = "/Css/site.css";
+            toggle.checked = false;
+        }
+
+        // Toggle değişince
+        toggle.addEventListener("change", function () {
+            if (this.checked) {
+                themeLink.href = "/Css/darkSite.css";
+                localStorage.setItem("theme", "dark");
+            } else {
+                themeLink.href = "/Css/site.css";
+                localStorage.setItem("theme", "light");
+            }
+        });
+    });
+    </script>
+
+    <footer class="footer">
+
+        <div class="container text-center" >
+            <span class="text-muted" style="color:white !important">© 2025 Calendaroute - Tüm Hakları Saklıdır</span>
+        </div>
+
+
+    </footer>
+
+</body>
+</html> 
